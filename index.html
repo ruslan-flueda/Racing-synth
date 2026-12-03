@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Race Club</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="club" aria-label="Race Club synthesizer">
+    <img class="masthead" src="./assets/race-club.svg" width="1280" height="72" alt="Race Club">
+    <button id="transport" type="button" aria-pressed="false">Start</button>
+    <p id="error" role="alert" hidden></p>
+    <canvas id="map" role="img" aria-label="Night navigation map with a direction arrow following the music"></canvas>
+    <div class="speedometer" role="meter" aria-label="Simulated speed in kilometres per hour" aria-valuemin="0" aria-valuemax="240" aria-valuenow="0">
+      <img class="dial-face" src="./assets/gauge.png" alt="">
+      <div id="ticks" aria-hidden="true"></div>
+      <img id="needle" src="./assets/needle.svg" width="8" height="57" alt="">
+      <div class="speed-readout" aria-hidden="true"><span id="speed">0</span><small>KM/H</small></div>
+    </div>
+    <section class="mixer" aria-label="Instrument parts">
+      <button id="clear" type="button" title="Reset all parts to defaults" aria-label="Reset all parts to defaults">
+        <img src="./assets/trash.svg" width="16" height="16" alt=""><span id="take-count">0</span>
+      </button>
+      <div id="parts" class="parts"></div>
+    </section>
+    <section class="effects" aria-label="Effects">
+      <label class="knob" title="Filter"><img src="./assets/filter.svg" width="97" height="97" alt=""><input aria-label="Filter" type="range" min="0" max="100"><output></output></label>
+      <label class="knob" title="Drive"><img src="./assets/drive.svg" width="97" height="97" alt=""><input aria-label="Drive" type="range" min="0" max="100"><output></output></label>
+      <label class="knob" title="Echo"><img src="./assets/echo.svg" width="97" height="97" alt=""><input aria-label="Echo" type="range" min="0" max="100"><output></output></label>
+    </section>
+  </main>
+</body>
+</html>

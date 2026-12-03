@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark;
+  --red: #ff2028;
+  --white: #f1f1f1;
+  background: #000;
+  color: var(--white);
+  font: 13px "Zalando Sans Expanded", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { border: 0; cursor: pointer; }
+button:focus-visible, .knob:focus-within { outline: 1px solid var(--white); outline-offset: 3px; }
+.club { position: relative; width: min(100%, 1700px); height: 100svh; min-height: 500px; margin: auto; }
+.masthead { position: absolute; top: 2.76%; left: 0; display: block; max-width: 100%; width: 100%; height: auto; }
+#transport {
+  position: absolute; z-index: 1; left: 0; top: 47.15%; transform: translateY(-50%);
+  width: clamp(72px, 7.82vw, 106px); min-height: 36px;
+  background: var(--white); color: #000; text-transform: uppercase; font-weight: 600;
+}
+#transport[aria-pressed=true] { background: var(--red); }
+#error { position: absolute; left: 12px; top: 51%; z-index: 2; color: #ff777a; max-width: 200px; }
+#map { position: absolute; top: 47.9%; left: 50%; width: clamp(270px, 43.5%, 680px); height: 46%; transform: translate(-50%, -50%); }
+.speedometer { position: absolute; right: 1.15%; top: 47%; width: clamp(105px, 13.1%, 188px); aspect-ratio: 1; transform: translateY(-50%); }
+.dial-face { display: block; width: 100%; height: 100%; }
+#needle { position: absolute; bottom: 49%; left: 50%; width: 4.7%; height: 34%; transform-origin: 50% 97%; transform: translateX(-50%) rotate(var(--needle, -137deg)); }
+.tick-number { position: absolute; color: #c3ad83; font-size: clamp(6px, .7vw, 10px); transform: translate(-50%, -50%); font-variant-numeric: tabular-nums; }
+.speed-readout { position: absolute; inset: 64% 0 auto; display: grid; justify-items: center; gap: 2px; color: #d3bea0; font-size: clamp(12px, 1.25vw, 18px); font-variant-numeric: tabular-nums; }
+.speed-readout small { font-size: 7px; letter-spacing: .12em; }
+.mixer { position: absolute; left: 1.72%; bottom: 2.9%; width: 35.25%; }
+#clear { display: flex; justify-content: center; align-items: center; gap: 3px; width: 100%; height: clamp(23px, 3.36vh, 30px); background: #141414; color: var(--red); font-size: 10px; }
+#clear:disabled { cursor: default; }
+.parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.77%; margin-top: 6px; }
+.part { display: flex; flex-direction: column; min-width: 0; text-align: center; }
+.part button { background: #141414; color: #939393; padding: 3px 1px; min-height: clamp(27px, 4.35vh, 37px); font-size: clamp(9px, 1vw, 13px); text-transform: uppercase; }
+.part button:hover { color: var(--white); }
+.part button[aria-pressed=true] { background: #292929; color: var(--red); font-weight: 600; }
+.part button[data-pending=true] { box-shadow: inset 0 0 0 1px #ff2028; color: var(--white); }
+.part-name { margin-top: 10px; color: #929292; font-size: clamp(9px, .95vw, 13px); text-transform: uppercase; }
+.effects { position: absolute; right: 3.45%; bottom: 5.2%; display: flex; gap: clamp(8px, 1.4vw, 20px); }
+.knob { position: relative; width: clamp(55px, 7.58vw, 97px); aspect-ratio: 1; border-radius: 50%; }
+.knob img { display: block; width: 100%; height: auto; transform: rotate(var(--angle, 0deg)); transition: transform 110ms ease-out; }
+.knob input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: ns-resize; touch-action: none; }
+.knob output { position: absolute; inset: auto -12px -18px; text-align: center; font-size: 9px; color: #b6b6b6; opacity: 0; pointer-events: none; }
+.knob:hover output, .knob:focus-within output { opacity: 1; }
+@media (max-width: 600px) {
+  .club { min-height: 590px; }
+  .masthead { top: 18px; }
+  #map { width: 87%; height: 47%; top: 40%; }
+  #transport, .speedometer { top: 68%; }
+  #transport { left: 3%; }
+  .speedometer { right: 3%; width: 90px; }
+  .mixer { left: 3%; bottom: 3%; width: 58%; }
+  .effects { right: 3%; bottom: 5.6%; gap: 4px; }
+  .knob { width: clamp(29px, 9.5vw, 52px); }
+  .parts { gap: 3px; }
+}
